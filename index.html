@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<title>LIFT パンフレット — Visual Driven v3-B</title>
+<meta name="viewport" content="width=1400" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Sans+JP:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dark:#0e1218; --dark-2:#1a2028;
+    --paper:#f1ebe1; --cream:#e6dccd;
+    --gray:#8d857a; --line:#cbc3b6; --line-2:#e3dcd0;
+    --ink:#14181f;
+    --accent:#9a2a1a;
+    --mono:'JetBrains Mono', ui-monospace, monospace;
+    --serif-en:'Cormorant Garamond', 'Times New Roman', serif;
+    --serif-jp:'Shippori Mincho B1', 'Yu Mincho', serif;
+    --sans-jp:'Noto Sans JP', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#0b0d11;color:#e8e3d8;font-family:var(--sans-jp);font-weight:300;-webkit-font-smoothing:antialiased;}
+
+  .doc{max-width:1380px;margin:0 auto;padding:48px 40px 120px;}
+  .meta-head{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;
+    border-top:1px solid #e8e3d8;border-bottom:1px solid #e8e3d8;
+    padding:14px 0;margin-bottom:32px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+  }
+  .meta-head > div{padding:0 16px;border-right:1px solid rgba(232,227,216,.25);}
+  .meta-head > div:last-child{border-right:none;}
+  .meta-head .k{color:#8d857a;display:block;margin-bottom:4px;font-size:9.5px;}
+  .meta-head .v{color:#e8e3d8;font-weight:500;}
+  .doc-title{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:24px;}
+  .doc-title h1{font-family:var(--serif-en);font-weight:400;font-size:38px;letter-spacing:.01em;margin:0;color:#e8e3d8;}
+  .doc-title h1 em{font-style:italic;color:#8d857a;font-weight:300;}
+  .doc-title .sub{font-family:var(--serif-jp);font-size:13px;color:#bdb6a8;letter-spacing:.08em;}
+
+  .variant-intro{
+    display:grid;grid-template-columns:160px 1fr 1fr 1fr;
+    border-top:1px solid #e8e3d8;border-bottom:1px solid rgba(232,227,216,.25);
+    padding:20px 0;margin-bottom:48px;color:#bdb6a8;
+  }
+  .variant-intro > div{padding:0 18px;border-right:1px solid rgba(232,227,216,.25);}
+  .variant-intro > div:last-child{border-right:none;}
+  .variant-intro .vlabel{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#8d857a;text-transform:uppercase;margin-bottom:6px;}
+  .variant-intro .vname{font-family:var(--serif-en);font-size:24px;font-weight:400;line-height:1.1;color:#e8e3d8;}
+  .variant-intro .vjp{font-family:var(--serif-jp);font-size:12px;color:#bdb6a8;margin-top:4px;letter-spacing:.06em;}
+  .variant-intro h4{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:#8d857a;text-transform:uppercase;margin:0 0 8px;font-weight:500;}
+  .variant-intro p{font-family:var(--serif-jp);font-size:12.5px;line-height:1.75;margin:0;color:#d4ccbb;}
+
+  .designer-note{
+    background:#1a2028;border:1px solid rgba(232,227,216,.2);border-left:3px solid var(--accent);
+    padding:14px 18px;margin-bottom:40px;font-family:var(--serif-jp);font-size:12.5px;
+    line-height:1.7;color:#d4ccbb;
+  }
+  .designer-note b{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#e8e3d8;text-transform:uppercase;margin-right:6px;}
+
+  .strip{display:flex;flex-direction:column;gap:54px;}
+  .spread-wrap{display:flex;flex-direction:column;gap:14px;}
+  .row-label{
+    display:flex;align-items:baseline;gap:14px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#bdb6a8;
+    padding-bottom:10px;border-bottom:1px solid rgba(232,227,216,.18);
+  }
+  .row-label .num{background:#e8e3d8;color:var(--ink);padding:3px 8px;font-size:10px;letter-spacing:.1em;}
+  .row-label .ttl{font-family:var(--serif-jp);font-size:13.5px;letter-spacing:.06em;color:#e8e3d8;font-weight:500;text-transform:none;}
+  .row-label .meta{margin-left:auto;color:#8d857a;font-size:9.5px;}
+
+  .spreads{display:flex;gap:18px;align-items:flex-start;}
+  .spread-wrap.solo .spreads{justify-content:flex-start;}
+  .spread{display:flex;gap:0;box-shadow:0 24px 60px -28px rgba(0,0,0,.7);}
+  .spread .page:first-child{border-right:1px dashed rgba(168,160,152,.45);}
+
+  /* PAGE — visual driven: photos fill ~85% of every page */
+  .page{
+    width:380px;height:540px;position:relative;overflow:hidden;
+    background:var(--paper);color:var(--ink);
+    box-shadow:0 24px 60px -28px rgba(0,0,0,.6);
+    flex:none;
+  }
+  .page.dark{background:var(--dark);color:#e8e3d8;}
+  .page.cream{background:var(--cream);}
+  .page.accent{background:var(--accent);color:#f1ebe1;}
+
+  .page .photo-bg{position:absolute;inset:0;overflow:hidden;}
+  .page .photo-bg img{width:100%;height:100%;object-fit:cover;display:block;}
+  .page .scrim-top{position:absolute;inset:0;background:linear-gradient(to bottom, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 30%);pointer-events:none;}
+  .page .scrim-bot{position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,.7) 0%, rgba(0,0,0,0) 40%);pointer-events:none;}
+  .page .scrim-both{position:absolute;inset:0;background:linear-gradient(to bottom, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 60%, rgba(0,0,0,.65) 100%);pointer-events:none;}
+
+  .page .inner{position:absolute;inset:0;padding:28px 26px;display:flex;flex-direction:column;z-index:2;}
+  .page .badge{
+    position:absolute;top:14px;left:14px;display:flex;gap:6px;align-items:center;
+    font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;
+    color:rgba(241,235,225,.85);z-index:3;mix-blend-mode:difference;
+  }
+  .page.cream .badge,.page:not(.dark):not(.has-photo) .badge{color:rgba(20,24,31,.5);mix-blend-mode:normal;}
+  .page .badge .n{background:#e8e3d8;color:var(--ink);padding:2px 6px;font-weight:500;mix-blend-mode:normal;}
+  .page .foot{
+    position:absolute;bottom:14px;left:26px;right:26px;
+    display:flex;justify-content:space-between;align-items:center;z-index:3;
+    font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:rgba(241,235,225,.75);
+  }
+  .page.cream .foot,.page:not(.dark):not(.has-photo) .foot{color:rgba(20,24,31,.45);}
+  .page .foot .nb{font-family:var(--serif-en);font-style:italic;font-size:11px;letter-spacing:.04em;}
+
+  .h-jp{font-family:var(--serif-jp);font-weight:500;letter-spacing:.04em;line-height:1.55;}
+  .h-en{font-family:var(--serif-en);font-weight:400;letter-spacing:.02em;}
+  .kicker{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;}
+  .dummy{font-family:var(--serif-jp);font-size:11px;line-height:1.9;letter-spacing:.06em;}
+
+  .stack{display:flex;flex-direction:column;}
+  .stack.gap-4{gap:4px;}.stack.gap-6{gap:6px;}.stack.gap-8{gap:8px;}.stack.gap-12{gap:12px;}.stack.gap-16{gap:16px;}.stack.gap-20{gap:20px;}
+  .row{display:flex;}.row.between{justify-content:space-between;align-items:baseline;}
+  .grow{flex:1;}
+
+  /* Half-photo layout — photo top 60%, text bottom 40% */
+  .page.half .photo-half{position:absolute;top:0;left:0;right:0;height:60%;overflow:hidden;}
+  .page.half .photo-half img{width:100%;height:100%;object-fit:cover;display:block;}
+  .page.half .text-half{position:absolute;bottom:0;left:0;right:0;height:40%;padding:24px 26px 40px;display:flex;flex-direction:column;}
+
+  /* Cat grid (visual variant: tighter, image-only) */
+  .cat-grid{display:grid;gap:6px;}
+  .cat-grid.c4{grid-template-columns:repeat(4,1fr);}
+  .cat-grid.c2{grid-template-columns:repeat(2,1fr);}
+  .cat-cell{display:flex;flex-direction:column;gap:3px;}
+  .cat-cell .ph{aspect-ratio:1/1;background:#c5bbab;overflow:hidden;position:relative;}
+  .cat-cell .ph img{width:100%;height:100%;object-fit:cover;display:block;}
+  .cat-cell .ph.empty{
+    background:
+      repeating-linear-gradient(135deg, transparent 0 5px, rgba(20,24,31,.08) 5px 6px),
+      #c8bdac;
+  }
+  .cat-cell .ph.empty .label{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);font-size:7.5px;letter-spacing:.14em;color:rgba(20,24,31,.45);text-transform:uppercase;
+  }
+  .cat-cell .px{font-family:var(--mono);font-size:7.5px;letter-spacing:.1em;color:rgba(20,24,31,.55);text-transform:uppercase;}
+
+  .spread-cap{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#8d857a;text-transform:uppercase;
+    padding:6px 4px 0;
+  }
+  .spread-cap .role{color:#e8e3d8;}
+
+  .doc-foot{
+    margin-top:72px;border-top:1px solid #e8e3d8;padding-top:18px;
+    display:flex;justify-content:space-between;
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#8d857a;
+  }
+  .doc-foot .right{display:flex;gap:24px;}
+
+  .note-side{
+    width:380px;background:transparent;border:1px dashed rgba(232,227,216,.3);color:#bdb6a8;
+    padding:30px;display:flex;flex-direction:column;gap:12px;
+  }
+  .note-side .micro{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#8d857a;}
+  .note-side .body{font-family:var(--serif-jp);font-size:13px;line-height:1.8;color:#d4ccbb;}
+</style>
+</head>
+<body>
+<div class="doc" data-screen-label="LIFT Pamphlet v3-B — Visual Driven">
+
+  <div class="meta-head">
+    <div><span class="k">Brief</span><span class="v">「衣服のような靴であれ。」LIFT カタログパンフレット</span></div>
+    <div><span class="k">Variant</span><span class="v">B · Visual Driven / 写真主導</span></div>
+    <div><span class="k">Stage</span><span class="v">Photo Placement · v3</span></div>
+    <div><span class="k">Scope</span><span class="v">22 Pages / B6 Saddle-Stitch</span></div>
+  </div>
+
+  <div class="doc-title">
+    <h1>LIFT — <em>Variant B, Visual Driven</em></h1>
+    <div class="sub">写真主導 ／ 全頁ビジュアル比率最大化 ／ テキスト最小</div>
+  </div>
+
+  <div class="variant-intro">
+    <div>
+      <div class="vlabel">Variant B</div>
+      <div class="vname">Visual<br/>Driven</div>
+      <div class="vjp">写真主導</div>
+    </div>
+    <div>
+      <h4>戦略 / Strategy</h4>
+      <p>写真を主役に据えるシネマティックな構成。藤木社長の「手」「工場」「足元」を全頁で語らせ、テキストは映像の解説として最小限に。</p>
+    </div>
+    <div>
+      <h4>誌面 / Layout</h4>
+      <p>全頁の60〜100%を写真が占める。ハーフ構成（上写真／下余白）と全面ブリード構成を交互に配し、リズムを作る。</p>
+    </div>
+    <div>
+      <h4>共通点 / Common</h4>
+      <p>22ページ構成・原文台割・商品カタログ3+3ページ展開はA案と完全に同一。誌面DNAのみが異なる。</p>
+    </div>
+  </div>
+
+  <div class="designer-note">
+    <b>Reading Note ·</b>　Variant Bは「LIFTは映画である」という前提から組み直したもの。各見開きを1カットの映画的シーンとして扱い、ファッション誌のフォトストーリーに近い読み心地を狙う。表紙・章扉・思想ページは全面ブリードで観る側を引き込み、商品カタログは反対に余白で呼吸させる二段呼吸構造。
+  </div>
+
+  <div class="strip">
+
+    <!-- P1 Cover — full bleed -->
+    <div class="spread-wrap solo">
+      <div class="row-label"><span class="num">01</span><span class="ttl">表紙 · COVER</span><span class="meta">P1 · SINGLE · FULL-BLEED</span></div>
+      <div class="spreads">
+        <div class="page dark has-photo">
+          <div class="photo-bg"><img src="photos/top/260125_SEESAW15525.jpg" alt="cover"/></div>
+          <div class="scrim-both"></div>
+          <div class="badge"><span class="n">01</span><span>(COVER)</span></div>
+          <div class="inner">
+            <div class="kicker" style="color:rgba(241,235,225,.85);">SINCE 2000 / ASAKUSA, TOKYO</div>
+            <div class="grow"></div>
+            <div class="stack gap-12">
+              <div class="h-en" style="font-size:64px;color:#f1ebe1;letter-spacing:.04em;">LIFT</div>
+              <div class="h-jp" style="font-size:20px;letter-spacing:.16em;color:#f1ebe1;">衣服のような靴であれ。</div>
+            </div>
+          </div>
+          <div class="foot"><span>LIFT</span><span class="nb">— 1 —</span></div>
+        </div>
+        <div class="note-side">
+          <div class="micro">VISUAL DNA · P1</div>
+          <div class="body">表紙は四辺ブリード。<br/>赤いトランクの一点色が<br/>22ページのトーンを決める。<br/>ロゴは黒に沈み、写真が主役。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- P2-3 Philosophy — left: photo full / right: type only -->
+    <div class="spread-wrap">
+      <div class="row-label"><span class="num">02</span><span class="ttl">思想 + 工場 · PHILOSOPHY</span><span class="meta">P2–3 · SPREAD · PHOTO+TYPE</span></div>
+      <div class="spreads">
+        <div class="spread">
+          <div class="page dark has-photo">
+            <div class="photo-bg"><img src="photos/lift/lift_sample_20250110_42.jpg" alt=""/></div>
+            <div class="scrim-bot"></div>
+            <div class="badge"><span class="n">02</span><span>(PHOTO)</span></div>
+            <div class="inner">
+              <div class="grow"></div>
+              <div class="kicker" style="color:rgba(241,235,225,.8);">— FROM THE FACTORY</div>
+            </div>
+            <div class="foot"><span>LIFT</span><span class="nb">— 2 —</span></div>
+          </div>
+          <div class="page">
+            <div class="badge"><span class="n">03</span><span>(TYPE)</span></div>
+            <div class="inner">
+              <div class="kicker" style="color:var(--gray);">— 01 / PHILOSOPHY</div>
+              <div style="height:18px;"></div>
+              <div class="h-jp" style="font-size:38px;line-height:1.4;letter-spacing:.06em;">浅草の<br/>工場から。</div>
+              <div class="grow"></div>
+              <div class="dummy" style="color:rgba(20,24,31,.7);max-width:88%;">
+                xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx<br/>
+                xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx<br/>
+                xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+              </div>
+            </div>
+            <div class="foot"><span>LIFT · PHILOSOPHY</span><span class="nb">— 3 —</span></div>
+          </div>
+        </div>
+        <div class="spread-cap"><span>SPREAD 01 — 写真と組版を1見開きで対峙させる</span><span class="role">PHILOSOPHY</span></div>
+      </div>
+    </div>
+
+    <!-- P4 Bridge — full bleed text over dark -->
+    <div class="spread-wrap solo">
+      <div class="row-label"><span class="num">03</span><span class="ttl">ブリッジ · BRIDGE</span><span class="meta">P4 · SINGLE · DARK</span></div>
+      <div class="spreads">
+        <div class="page dark">
+          <div class="badge"><span class="n">04</span><span>(BRIDGE)</span></div>
+          <div class="inner" style="justify-content:center;align-items:center;text-align:center;">
+            <div class="h-jp" style="font-size:26px;line-height:1.7;letter-spacing:.12em;">この工場から、<br/>2つのブランドが<br/>生まれた。</div>
+            <div style="height:20px;"></div>
+            <div class="kicker" style="color:rgba(232,227,216,.55);">FROM ONE FACTORY, TWO BRANDS</div>
+          </div>
+          <div class="foot"><span>LIFT</span><span class="nb">— 4 —</span></div>
+        </div>
+        <div class="note-side"><div class="micro">RHYTHM</div><div class="body">ダーク無地でリセット。<br/>写真を入れない「呼吸」のページ。</div></div>
+      </div>
+    </div>
+
+    <!-- P5 SEESAW opener — full-bleed photo, type overlaid -->
+    <div class="spread-wrap solo">
+      <div class="row-label"><span class="num">04</span><span class="ttl">SEESAW 扉 · CHAPTER OPENER</span><span class="meta">P5 · SINGLE · FULL-BLEED</span></div>
+      <div class="spreads">
+        <div class="page dark has-photo">
+          <div class="photo-bg"><img src="photos/seesaw_japan/japan_0139.jpg" alt=""/></div>
+          <div class="scrim-both"></div>
+          <div class="badge"><span class="n">05</span><span>(OPENER)</span></div>
+          <div class="inner">
+            <div class="kicker" style="color:rgba(241,235,225,.8);">— CHAPTER I</div>
+            <div class="grow"></div>
+            <div class="stack gap-12">
+              <div class="h-en" style="font-size:64px;color:#f1ebe1;letter-spacing:.04em;">SEESAW</div>
+              <div class="h-jp" style="font-size:20px;letter-spacing:.1em;color:#f1ebe1;">草履を、<br/>歩ける履物にする。</div>
+            </div>
+          </div>
+          <div class="foot"><span>SEESAW</span><span class="nb">— 5 —</span></div>
+        </div>
+        <div class="note-side"><div class="micro">OPENER</div><div class="body">章扉は全面ブリード。<br/>着用カットでブランドの体温を提示。</div></div>
+      </div>
+    </div>
+
+    <!-- P6-7 SEESAW Story+Spec — half photo / half photo -->
+    <div class="spread-wrap">
+      <div class="row-label"><span class="num">05</span><span class="ttl">SEESAW ストーリー + 構造</span><span class="meta">P6–7 · SPREAD · HALF-PHOTO</span></div>
+      <div class="spreads">
+        <div class="spread">
+          <div class="page half">
+            <div class="photo-half"><img src="photos/seesaw_japan/japan_0139.jpg" alt=""/></div>
+            <div class="badge"><span class="n">06</span><span>(STORY)</span></div>
+            <div class="text-half">
+              <div class="kicker" style="color:var(--gray);">— STORY</div>
+              <div style="height:6px;"></div>
+              <div class="h-jp" style="font-size:18px;line-height:1.55;">靴工場がつくった、<br/>足に優しい草履。</div>
+              <div style="height:8px;"></div>
+              <div class="dummy" style="color:rgba(20,24,31,.65);font-size:10.5px;">
+                xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx<br/>
+                xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+              </div>
+            </div>
+            <div class="foot"><span>SEESAW · STORY</span><span class="nb">— 6 —</span></div>
+          </div>
+          <div class="page half">
+            <div class="photo-half"><img src="photos/seesaw_setta/setta_0054.jpg" alt=""/></div>
+            <div class="badge"><span class="n">07</span><span>(SPEC)</span></div>
+            <div class="text-half">
+              <div class="kicker" style="color:var(--gray);">— STRUCTURE / 04 FEATURES</div>
+              <div style="height:8px;"></div>
+              <div class="stack gap-6">
+                <div class="row between"><span class="kicker" style="color:var(--ink);">01</span><span class="h-jp" style="font-size:11px;">Vibram®ソール</span></div>
+                <div class="row between"><span class="kicker" style="color:var(--ink);">02</span><span class="h-jp" style="font-size:11px;">独自天板クッション</span></div>
+                <div class="row between"><span class="kicker" style="color:var(--ink);">03</span><span class="h-jp" style="font-size:11px;">浅草工場で一足ずつ</span></div>
+                <div class="row between"><span class="kicker" style="color:var(--ink);">04</span><span class="h-jp" style="font-size:11px;">修理対応（7年雪駄）</span></div>
+              </div>
+            </div>
+            <div class="foot"><span>SEESAW · SPEC</span><span class="nb">— 7 —</span></div>
+          </div>
+        </div>
+        <div class="spread-cap"><span>SPREAD 03 — 上半分写真／下半分テキストの統一フォーマット</span><span class="role">STORY × SPEC</span></div>
+      </div>
+    </div>
+
+    <!-- P8 SETTA catalog — cream -->
+    <div class="spread-wrap solo">
+      <div class="row-label"><span class="num">06</span><span class="ttl">SEESAW 雪駄カタログ</span><span class="meta">P8 · SINGLE · CREAM · 8 SKU</span></div>
+      <div class="spreads">
+        <div class="page cream">
+          <div class="badge"><span class="n">08</span><span>(SETTA)</span></div>
+          <div class="inner">
+            <div class="row between">
+              <div class="stack gap-4"><div class="kicker" style="color:var(--gray);">— PRODUCT 01</div><div class="h-en" style="font-size:26px;">SETTA <em>— 雪駄</em></div></div>
+              <div class="kicker" style="color:var(--gray);text-align:right;">¥23,100〜<br/>S/M/L/LL</div>
+            </div>
+            <div style="height:10px;"></div>
+            <div class="cat-grid c4">
+              <div class="cat-cell"><div class="ph"><img src="photos/seesaw_top/setta_top_01_pink.jpg" alt=""/></div><div class="px">SS-01</div></div>
+              <div class="cat-cell"><div class="ph"><img src="photos/seesaw_top/setta_top_02_silver.jpg" alt=""/></div><div class="px">SS-02</div></div>
+              <div class="cat-cell"><div class="ph"><img src="photos/seesaw_top/setta_top_03_taupe.jpg" alt=""/></div><div class="px">SS-03</div></div>
+              <div class="cat-cell"><div class="ph"><img src="photos/seesaw_top/setta_top_04_olive.jpg" alt=""/></div><div class="px">SS-04</div></div>
+              <div class="cat-cell"><div class="ph"><img src="photos/seesaw_top/setta_top_05_white_gold.jpg" alt=""/></div><div class="px">SS-05</div></div>
+              <div class="cat-cell"><div class="ph"><img src="photos/seesaw_top/setta_top_06_blue.jpg" alt=""/></div><div class="px">SS-06</div></div>
+              <div class="cat-cell"><div class="ph"><img src="photos/seesaw_top/setta_top_07_zebra.jpg" alt=""/></div><div class="px">SS-07</div></div>
+              <div class="cat-cell"><div class="ph"><img src="photos/seesaw_top/setta_top_09_black_gold.jpg" alt=""/></div><div class="px">SS-08</div></div>
+            </div>
+          </div>
+          <div class="foot"><span>SEESAW · SETTA</span><span class="nb">— 8 —</span></div>
+        </div>
+        <div class="note-side"><div class="micro">CATALOG</div><div class="body">商品ページは写真の連続性を最優先。テキストは品番のみ。</div></div>
+      </div>
+    </div>
+
+    <!-- P9 ZORI catalog -->
+    <div class="spread-wrap solo">
+      <div class="row-label"><span class="num">07</span><span class="ttl">SEESAW 草履カタログ</span><span class="meta">P9 · SINGLE · CREAM</span></div>
+      <div class="spreads">
+        <div class="page cream">
+          <div class="badge"><span class="n">09</span><span>(ZORI)</span></div>
+          <div class="inner">
+            <div class="row between">
+              <div class="stack gap-4"><div class="kicker" style="color:var(--gray);">— PRODUCT 02</div><div class="h-en" style="font-size:26px;">ZORI <em>— 草履</em></div></div>
+              <div class="kicker" style="color:var(--gray);text-align:right;">¥29,700〜<br/>S/M/L</div>
+            </div>
+            <div style="height:10px;"></div>
+            <div class="cat-grid c4">
+              <div class="cat-cell"><div class="ph"><img src="photos/seesaw_zori/3J4A2957.jpg" alt=""/></div><div class="px">ZR-01</div></div>
+              <div class="cat-cell"><div class="ph"><img src="photos/seesaw_zori/3J4A2958.jpg" alt=""/></div><div class="px">ZR-02</div></div>
+              <div class="cat-cell"><div class="ph"><img src="photos/seesaw_zori/3J4A2959.jpg" alt=""/></div><div class="px">ZR-03</div></div>
+              <div class="cat-cell"><div class="ph"><img src="photos/seesaw_zori/3J4A2960.jpg" alt=""/></div><div class="px">ZR-04</div></div>
+              <div class="cat-cell"><div class="ph"><img src="photos/seesaw_zori/3J4A2961.jpg" alt=""/></div><div class="px">ZR-05</div></div>
+              <div class="cat-cell"><div class="ph"><img src="photos/seesaw_zori/3J4A2968.jpg" alt=""/></div><div class="px">ZR-06</div></div>
+              <div class="cat-cell"><div class="ph"><img src="photos/seesaw_zori/3J4A2970.jpg" alt=""/></div><div class="px">ZR-07</div></div>
+              <div class="cat-cell"><div class="ph"><img src="photos/seesaw_zori/3J4A2972.jpg" alt=""/></div><div class="px">ZR-08</div></div>
+            </div>
+          </div>
+          <div class="foot"><span>SEESAW · ZORI</span><span class="nb">— 9 —</span></div>
+        </div>
+        <div class="note-side"><div class="micro">RHYTHM</div><div class="body">SETTAと同一テンプレートで「対の関係」を強調。</div></div>
+      </div>
+    </div>
+
+    <!-- P10 OTHER (blank) -->
+    <div class="spread-wrap solo">
+      <div class="row-label"><span class="num">08</span><span class="ttl">SEESAW その他 · OTHER (SLIP-ON)</span><span class="meta">P10 · SINGLE · CREAM · TBD</span></div>
+      <div class="spreads">
+        <div class="page cream">
+          <div class="badge"><span class="n">10</span><span>(OTHER)</span></div>
+          <div class="inner">
+            <div class="row between">
+              <div class="stack gap-4"><div class="kicker" style="color:var(--gray);">— PRODUCT 03</div><div class="h-en" style="font-size:26px;">OTHER <em>— その他</em></div><div class="kicker" style="color:var(--gray);">SLIP-ON / SANDAL</div></div>
+              <div class="kicker" style="color:var(--gray);text-align:right;">¥XX,XXX〜<br/>S/M/L</div>
+            </div>
+            <div style="height:10px;"></div>
+            <div class="cat-grid c4">
+              <div class="cat-cell"><div class="ph empty"><div class="label">SLIPPON 01</div></div><div class="px">SO-01</div></div>
+              <div class="cat-cell"><div class="ph empty"><div class="label">SLIPPON 02</div></div><div class="px">SO-02</div></div>
+              <div class="cat-cell"><div class="ph empty"><div class="label">SLIPPON 03</div></div><div class="px">SO-03</div></div>
+              <div class="cat-cell"><div class="ph empty"><div class="label">SLIPPON 04</div></div><div class="px">SO-04</div></div>
+              <div class="cat-cell"><div class="ph empty"><div class="label">SLIPPON 05</div></div><div class="px">SO-05</div></div>
+              <div class="cat-cell"><div class="ph empty"><div class="label">SLIPPON 06</div></div><div class="px">SO-06</div></div>
+              <div class="cat-cell"><div class="ph empty"><div class="label">SLIPPON 07</div></div><div class="px">SO-07</div></div>
+              <div class="cat-cell"><div class="ph empty"><div class="label">SLIPPON 08</div></div><div class="px">SO-08</div></div>
+            </div>
+          </div>
+          <div class="foot"><span>SEESAW · OTHER</span><span class="nb">— 10 —</span></div>
+        </div>
+        <div class="note-side"><div class="micro">PHOTO TBD</div><div class="body">スリッポン系の商品カット待ち。<br/>枠だけ確保。</div></div>
+      </div>
+    </div>
+
+    <!-- P11 Factory bridge — full bleed -->
+    <div class="spread-wrap solo">
+      <div class="row-label"><span class="num">09</span><span class="ttl">工場ブリッジ · BRIDGE</span><span class="meta">P11 · SINGLE · FULL-BLEED</span></div>
+      <div class="spreads">
+        <div class="page dark has-photo">
+          <div class="photo-bg"><img src="photos/lift/lift_sample_20250110_45.jpg" alt=""/></div>
+          <div class="scrim-bot"></div>
+          <div class="badge"><span class="n">11</span><span>(BRIDGE)</span></div>
+          <div class="inner">
+            <div class="grow"></div>
+            <div class="h-jp" style="font-size:22px;letter-spacing:.16em;text-align:center;color:#f1ebe1;">一足ずつ、手で。</div>
+          </div>
+          <div class="foot"><span>LIFT · 工場</span><span class="nb">— 11 —</span></div>
+        </div>
+        <div class="note-side"><div class="micro">PIVOT</div><div class="body">SEESAW章 → NIGIRU章の「呼吸」。<br/>手仕事を全面で見せる。</div></div>
+      </div>
+    </div>
+
+    <!-- P12 NIGIRU opener — full bleed running shot -->
+    <div class="spread-wrap solo">
+      <div class="row-label"><span class="num">10</span><span class="ttl">NIGIRU 扉</span><span class="meta">P12 · SINGLE · FULL-BLEED</span></div>
+      <div class="spreads">
+        <div class="page dark has-photo">
+          <div class="photo-bg"><img src="photos/nigiru_image/LIFT28893.jpg" alt=""/></div>
+          <div class="scrim-both"></div>
+          <div class="badge"><span class="n">12</span><span>(OPENER)</span></div>
+          <div class="inner">
+            <div class="kicker" style="color:rgba(241,235,225,.8);">— CHAPTER II</div>
+            <div class="grow"></div>
+            <div class="stack gap-12">
+              <div class="h-en" style="font-size:64px;color:#f1ebe1;letter-spacing:.04em;">NIGIRU</div>
+              <div class="h-jp" style="font-size:20px;letter-spacing:.1em;color:#f1ebe1;">足指でつかむ感覚を、<br/>取り戻す。</div>
+            </div>
+          </div>
+          <div class="foot"><span>NIGIRU</span><span class="nb">— 12 —</span></div>
+        </div>
+        <div class="note-side"><div class="micro">PARALLEL</div><div class="body">SEESAW扉と同フォーマット。<br/>「走るペア」で動きを宣言。</div></div>
+      </div>
+    </div>
+
+    <!-- P13-14 NIGIRU Story+Spec — half photo -->
+    <div class="spread-wrap">
+      <div class="row-label"><span class="num">11</span><span class="ttl">NIGIRU ストーリー + 構造</span><span class="meta">P13–14 · SPREAD · HALF-PHOTO</span></div>
+      <div class="spreads">
+        <div class="spread">
+          <div class="page half">
+            <div class="photo-half"><img src="photos/nigiru_image/LIFT28893.jpg" alt=""/></div>
+            <div class="badge"><span class="n">13</span><span>(STORY)</span></div>
+            <div class="text-half">
+              <div class="kicker" style="color:var(--gray);">— STORY</div>
+              <div style="height:6px;"></div>
+              <div class="h-jp" style="font-size:18px;line-height:1.55;">靴なのに、<br/>素足のように歩ける。</div>
+              <div style="height:8px;"></div>
+              <div class="dummy" style="color:rgba(20,24,31,.65);font-size:10.5px;">
+                xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx<br/>
+                xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+              </div>
+            </div>
+            <div class="foot"><span>NIGIRU · STORY</span><span class="nb">— 13 —</span></div>
+          </div>
+          <div class="page half">
+            <div class="photo-half"><img src="photos/nigiru_products/nigiru_back_white.jpg" alt=""/></div>
+            <div class="badge"><span class="n">14</span><span>(SPEC)</span></div>
+            <div class="text-half">
+              <div class="kicker" style="color:var(--gray);">— STRUCTURE / 04 FEATURES</div>
+              <div style="height:8px;"></div>
+              <div class="stack gap-6">
+                <div class="row between"><span class="kicker" style="color:var(--ink);">01</span><span class="h-jp" style="font-size:11px;">インナー鼻緒構造</span></div>
+                <div class="row between"><span class="kicker" style="color:var(--ink);">02</span><span class="h-jp" style="font-size:11px;">下北沢病院 共同監修</span></div>
+                <div class="row between"><span class="kicker" style="color:var(--ink);">03</span><span class="h-jp" style="font-size:11px;">足指が自然に動く設計</span></div>
+                <div class="row between"><span class="kicker" style="color:var(--ink);">04</span><span class="h-jp" style="font-size:11px;">浅草工場で製造</span></div>
+              </div>
+            </div>
+            <div class="foot"><span>NIGIRU · SPEC</span><span class="nb">— 14 —</span></div>
+          </div>
+        </div>
+        <div class="spread-cap"><span>SPREAD 06 — SEESAW章と完全パラレル</span><span class="role">STORY × SPEC</span></div>
+      </div>
+    </div>
+
+    <!-- P15 NIGIRU catalog 01 -->
+    <div class="spread-wrap solo">
+      <div class="row-label"><span class="num">12</span><span class="ttl">NIGIRU カタログ 01 · NIGIRU</span><span class="meta">P15 · SINGLE · CREAM</span></div>
+      <div class="spreads">
+        <div class="page cream">
+          <div class="badge"><span class="n">15</span><span>(NIGIRU)</span></div>
+          <div class="inner">
+            <div class="row between">
+              <div class="stack gap-4"><div class="kicker" style="color:var(--gray);">— PRODUCT 04</div><div class="h-en" style="font-size:26px;">NIGIRU</div></div>
+              <div class="kicker" style="color:var(--gray);text-align:right;">¥31,900<br/>23.0–28.0 CM</div>
+            </div>
+            <div style="height:6px;"></div>
+            <div class="kicker" style="color:var(--ink);">WHITE · 白</div>
+            <div style="height:4px;"></div>
+            <div class="cat-grid c4">
+              <div class="cat-cell"><div class="ph"><img src="photos/nigiru_products/nigiru_side_white.jpg" alt=""/></div><div class="px">W-SIDE</div></div>
+              <div class="cat-cell"><div class="ph"><img src="photos/nigiru_products/nigiru_front_white.jpg" alt=""/></div><div class="px">W-FRONT</div></div>
+              <div class="cat-cell"><div class="ph"><img src="photos/nigiru_products/nigiru_top_white.jpg" alt=""/></div><div class="px">W-TOP</div></div>
+              <div class="cat-cell"><div class="ph"><img src="photos/nigiru_products/nigiru_back_white.jpg" alt=""/></div><div class="px">W-BACK</div></div>
+            </div>
+            <div style="height:6px;"></div>
+            <div class="kicker" style="color:var(--ink);">BLACK · 黒</div>
+            <div style="height:4px;"></div>
+            <div class="cat-grid c4">
+              <div class="cat-cell"><div class="ph"><img src="photos/nigiru_products/nigiru_side_black.jpg" alt=""/></div><div class="px">B-SIDE</div></div>
+              <div class="cat-cell"><div class="ph"><img src="photos/nigiru_products/nigiru_front_black.jpg" alt=""/></div><div class="px">B-FRONT</div></div>
+              <div class="cat-cell"><div class="ph"><img src="photos/nigiru_products/nigiru_top_black.jpg" alt=""/></div><div class="px">B-TOP</div></div>
+              <div class="cat-cell"><div class="ph"><img src="photos/nigiru_products/nigiru_back_black.jpg" alt=""/></div><div class="px">B-BACK</div></div>
+            </div>
+          </div>
+          <div class="foot"><span>NIGIRU · NIGIRU</span><span class="nb">— 15 —</span></div>
+        </div>
+        <div class="note-side"><div class="micro">8 CUTS</div><div class="body">4アングル × 2色 = 8カット。<br/>SETTA/ZORIと同一密度。</div></div>
+      </div>
+    </div>
+
+    <!-- P16 NIGIRU II (blank) -->
+    <div class="spread-wrap solo">
+      <div class="row-label"><span class="num">13</span><span class="ttl">NIGIRU カタログ 02 · NIGIRU II</span><span class="meta">P16 · SINGLE · CREAM · TBD</span></div>
+      <div class="spreads">
+        <div class="page cream">
+          <div class="badge"><span class="n">16</span><span>(NIGIRU II)</span></div>
+          <div class="inner">
+            <div class="row between">
+              <div class="stack gap-4"><div class="kicker" style="color:var(--gray);">— PRODUCT 05</div><div class="h-en" style="font-size:26px;">NIGIRU <em>— II</em></div></div>
+              <div class="kicker" style="color:var(--gray);text-align:right;">¥XX,XXX〜<br/>23.0–28.0 CM</div>
+            </div>
+            <div style="height:10px;"></div>
+            <div class="cat-grid c4">
+              <div class="cat-cell"><div class="ph empty"><div class="label">N2-01</div></div><div class="px">N2-01</div></div>
+              <div class="cat-cell"><div class="ph empty"><div class="label">N2-02</div></div><div class="px">N2-02</div></div>
+              <div class="cat-cell"><div class="ph empty"><div class="label">N2-03</div></div><div class="px">N2-03</div></div>
+              <div class="cat-cell"><div class="ph empty"><div class="label">N2-04</div></div><div class="px">N2-04</div></div>
+              <div class="cat-cell"><div class="ph empty"><div class="label">N2-05</div></div><div class="px">N2-05</div></div>
+              <div class="cat-cell"><div class="ph empty"><div class="label">N2-06</div></div><div class="px">N2-06</div></div>
+              <div class="cat-cell"><div class="ph empty"><div class="label">N2-07</div></div><div class="px">N2-07</div></div>
+              <div class="cat-cell"><div class="ph empty"><div class="label">N2-08</div></div><div class="px">N2-08</div></div>
+            </div>
+          </div>
+          <div class="foot"><span>NIGIRU · II</span><span class="nb">— 16 —</span></div>
+        </div>
+        <div class="note-side"><div class="micro">PHOTO TBD</div><div class="body">NIGIRU 2つ目の展開枠。</div></div>
+      </div>
+    </div>
+
+    <!-- P17 NIGIRU OTHER (blank) -->
+    <div class="spread-wrap solo">
+      <div class="row-label"><span class="num">14</span><span class="ttl">NIGIRU その他 · OTHER</span><span class="meta">P17 · SINGLE · CREAM · TBD</span></div>
+      <div class="spreads">
+        <div class="page cream">
+          <div class="badge"><span class="n">17</span><span>(N-OTHER)</span></div>
+          <div class="inner">
+            <div class="row between">
+              <div class="stack gap-4"><div class="kicker" style="color:var(--gray);">— PRODUCT 06</div><div class="h-en" style="font-size:26px;">OTHER <em>— その他</em></div></div>
+              <div class="kicker" style="color:var(--gray);text-align:right;">¥XX,XXX〜<br/>23.0–28.0 CM</div>
+            </div>
+            <div style="height:10px;"></div>
+            <div class="cat-grid c4">
+              <div class="cat-cell"><div class="ph empty"><div class="label">NO-01</div></div><div class="px">NO-01</div></div>
+              <div class="cat-cell"><div class="ph empty"><div class="label">NO-02</div></div><div class="px">NO-02</div></div>
+              <div class="cat-cell"><div class="ph empty"><div class="label">NO-03</div></div><div class="px">NO-03</div></div>
+              <div class="cat-cell"><div class="ph empty"><div class="label">NO-04</div></div><div class="px">NO-04</div></div>
+              <div class="cat-cell"><div class="ph empty"><div class="label">NO-05</div></div><div class="px">NO-05</div></div>
+              <div class="cat-cell"><div class="ph empty"><div class="label">NO-06</div></div><div class="px">NO-06</div></div>
+              <div class="cat-cell"><div class="ph empty"><div class="label">NO-07</div></div><div class="px">NO-07</div></div>
+              <div class="cat-cell"><div class="ph empty"><div class="label">NO-08</div></div><div class="px">NO-08</div></div>
+            </div>
+          </div>
+          <div class="foot"><span>NIGIRU · OTHER</span><span class="nb">— 17 —</span></div>
+        </div>
+        <div class="note-side"><div class="micro">PARALLEL</div><div class="body">SEESAW / NIGIRU 共に「3ページ構成」で揃える。</div></div>
+      </div>
+    </div>
+
+    <!-- P18 brand story — half photo -->
+    <div class="spread-wrap solo">
+      <div class="row-label"><span class="num">15</span><span class="ttl">LIFTのものづくり · BRAND STORY</span><span class="meta">P18 · SINGLE · HALF-PHOTO</span></div>
+      <div class="spreads">
+        <div class="page half">
+          <div class="photo-half"><img src="photos/lift/lift_sample_20250110_48.jpg" alt=""/></div>
+          <div class="badge"><span class="n">18</span><span>(STORY)</span></div>
+          <div class="text-half">
+            <div class="kicker" style="color:var(--gray);">— LIFT MANUFACTURING</div>
+            <div style="height:6px;"></div>
+            <div class="h-jp" style="font-size:20px;line-height:1.45;">長く履ける、<br/>ということ。</div>
+            <div style="height:8px;"></div>
+            <div class="dummy" style="color:rgba(20,24,31,.65);font-size:10px;">
+              xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx<br/>
+              xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+            </div>
+          </div>
+          <div class="foot"><span>LIFT · MANUFACTURING</span><span class="nb">— 18 —</span></div>
+        </div>
+        <div class="note-side"><div class="micro">7-YEAR</div><div class="body">「7年雪駄」のエピソードを軸に。</div></div>
+      </div>
+    </div>
+
+    <!-- P19 stockists -->
+    <div class="spread-wrap solo">
+      <div class="row-label"><span class="num">16</span><span class="ttl">取扱店 · STOCKISTS</span><span class="meta">P19 · SINGLE</span></div>
+      <div class="spreads">
+        <div class="page half">
+          <div class="photo-half"><img src="photos/seesaw_fashion/P2011421.jpg" alt=""/></div>
+          <div class="badge"><span class="n">19</span><span>(STOCKISTS)</span></div>
+          <div class="text-half">
+            <div class="kicker" style="color:var(--gray);">— STOCKISTS / EVENTS</div>
+            <div style="height:6px;"></div>
+            <div class="h-en" style="font-size:22px;">Where to Find Us</div>
+            <div style="height:10px;"></div>
+            <div class="stack gap-6">
+              <div class="kicker" style="color:var(--gray);">PERMANENT</div>
+              <div class="h-jp" style="font-size:11px;">日本橋三越本店 / 浅草松屋</div>
+              <div class="kicker" style="color:var(--gray);">SOCIAL</div>
+              <div class="h-en" style="font-size:13px;">@liftshoefactory</div>
+            </div>
+          </div>
+          <div class="foot"><span>LIFT · STOCKISTS</span><span class="nb">— 19 —</span></div>
+        </div>
+        <div class="note-side"><div class="micro">INFO</div><div class="body">情報ページもハーフ写真フォーマットで統一。</div></div>
+      </div>
+    </div>
+
+    <!-- P20-21 Wholesale + Company -->
+    <div class="spread-wrap">
+      <div class="row-label"><span class="num">17</span><span class="ttl">卸 + 会社概要</span><span class="meta">P20–21 · SPREAD</span></div>
+      <div class="spreads">
+        <div class="spread">
+          <div class="page">
+            <div class="badge"><span class="n">20</span><span>(WHOLESALE)</span></div>
+            <div class="inner">
+              <div class="kicker" style="color:var(--gray);">— WHOLESALE</div>
+              <div style="height:6px;"></div>
+              <div class="h-en" style="font-size:24px;">For Retailers</div>
+              <div style="height:14px;"></div>
+              <div class="h-jp" style="font-size:12px;line-height:1.7;">小売店・セレクトショップ様への<br/>卸売りのご相談を承っております。</div>
+              <div class="grow"></div>
+              <div class="stack gap-4">
+                <div class="kicker" style="color:var(--gray);">CONTACT</div>
+                <div class="h-en" style="font-size:18px;">TEL  03-3871-6877</div>
+              </div>
+            </div>
+            <div class="foot"><span>LIFT · WHOLESALE</span><span class="nb">— 20 —</span></div>
+          </div>
+          <div class="page">
+            <div class="badge"><span class="n">21</span><span>(COMPANY)</span></div>
+            <div class="inner">
+              <div class="kicker" style="color:var(--gray);">— COMPANY</div>
+              <div style="height:6px;"></div>
+              <div class="h-en" style="font-size:24px;">About Us</div>
+              <div style="height:14px;"></div>
+              <div class="stack gap-10">
+                <div class="stack gap-4"><div class="kicker" style="color:var(--gray);">社名</div><div class="h-jp" style="font-size:12px;">株式会社リフト</div></div>
+                <div class="stack gap-4"><div class="kicker" style="color:var(--gray);">所在地</div><div class="h-jp" style="font-size:12px;">〒111-0025 東京都台東区東浅草2-26-15</div></div>
+                <div class="stack gap-4"><div class="kicker" style="color:var(--gray);">設立</div><div class="h-jp" style="font-size:12px;">2000年</div></div>
+              </div>
+              <div class="grow"></div>
+              <div class="h-en" style="font-size:24px;text-align:right;">LIFT</div>
+            </div>
+            <div class="foot"><span>LIFT · COMPANY</span><span class="nb">— 21 —</span></div>
+          </div>
+        </div>
+        <div class="spread-cap"><span>SPREAD 09 — 情報ページのみ写真なし。リズム調整</span><span class="role">INFO</span></div>
+      </div>
+    </div>
+
+    <!-- P22 Back cover -->
+    <div class="spread-wrap solo">
+      <div class="row-label"><span class="num">18</span><span class="ttl">裏表紙</span><span class="meta">P22 · SINGLE · DARK</span></div>
+      <div class="spreads">
+        <div class="page dark has-photo">
+          <div class="photo-bg" style="opacity:.35;"><img src="photos/lift/lift_sample_20250110_48.jpg" alt=""/></div>
+          <div class="scrim-both"></div>
+          <div class="badge"><span class="n">22</span><span>(BACK)</span></div>
+          <div class="inner" style="text-align:center;align-items:center;justify-content:center;">
+            <div class="h-en" style="font-size:42px;color:#f1ebe1;">LIFT</div>
+            <div style="height:14px;"></div>
+            <div class="h-jp" style="font-size:14px;letter-spacing:.18em;color:#f1ebe1;">衣服のような靴であれ。</div>
+          </div>
+          <div class="foot" style="justify-content:center;gap:18px;"><span>株式会社リフト</span><span>WWW.LIFT-SHOES.CO.JP</span></div>
+        </div>
+        <div class="note-side"><div class="micro">CLOSING</div><div class="body">表紙と対の構造で閉じる。<br/>淡い写真の上にロゴを置く。</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="doc-foot">
+    <div>LIFT — Pamphlet · Variant B · Visual Driven · v3</div>
+    <div class="right">
+      <span>22 PAGES</span>
+      <span>18 ROWS</span>
+      <span>B6 / SADDLE-STITCH</span>
+      <span>BODY COPY: TBD (xxx)</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
